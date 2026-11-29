@@ -1,0 +1,133 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Dominic-Ferri/Dominic-Ferri/main/assets/banner.svg" width="100%" alt="Dom: Mac apps, security tools and self-hosted tools, mostly in Rust">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/repositories-159-F4BD47?style=flat-square&labelColor=000000" alt="159 repositories">
+  <img src="https://img.shields.io/badge/Rust-48%20repositories-F4BD47?style=flat-square&logo=rust&logoColor=white&labelColor=000000" alt="48 repositories in Rust">
+  <img src="https://img.shields.io/badge/languages-12-C00027?style=flat-square&labelColor=000000" alt="12 languages">
+</p>
+
+I build Mac apps, tools for my home network and security tools, mostly in Rust. The four projects below are public. The rest of my work is private, so the tables after them have no links.
+
+## Public projects
+
+<a href="https://github.com/Dominic-Ferri/mactriage"><img src="https://raw.githubusercontent.com/Dominic-Ferri/mactriage/main/docs/images/banner.svg" alt="mactriage" width="100%"></a>
+
+<p>
+  <img src="https://img.shields.io/github/v/release/Dominic-Ferri/mactriage?style=flat-square&labelColor=000000&color=F4BD47" alt="Latest mactriage release">
+  <img src="https://img.shields.io/github/last-commit/Dominic-Ferri/mactriage?style=flat-square&labelColor=000000&color=C00027" alt="Last mactriage commit">
+  <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust">
+  <img src="https://img.shields.io/badge/read--only-000000?style=flat-square" alt="Read-only">
+</p>
+
+A read-only command-line tool for Mac support work. It reads the crash reports, panic records, unified log and live state that macOS already keeps, then gives one list of problems sorted by severity, with a next step for each. It also builds a double-click MacSecurity.app that runs the security audit and writes an HTML report.
+
+<details>
+<summary>Screenshot</summary>
+
+<a href="https://github.com/Dominic-Ferri/mactriage"><img src="https://raw.githubusercontent.com/Dominic-Ferri/mactriage/main/docs/images/report.png" width="720" alt="The mactriage HTML report for a demo Mac, with invented data"></a>
+
+</details>
+
+<a href="https://github.com/Dominic-Ferri/JamfSecurityAudit"><img src="https://raw.githubusercontent.com/Dominic-Ferri/JamfSecurityAudit/main/docs/images/banner.svg" alt="JamfSecurityAudit" width="100%"></a>
+
+<p>
+  <img src="https://img.shields.io/github/v/release/Dominic-Ferri/JamfSecurityAudit?style=flat-square&labelColor=000000&color=F4BD47" alt="Latest JamfSecurityAudit release">
+  <img src="https://img.shields.io/github/last-commit/Dominic-Ferri/JamfSecurityAudit?style=flat-square&labelColor=000000&color=C00027" alt="Last JamfSecurityAudit commit">
+  <img src="https://img.shields.io/badge/JavaScript%20for%20Automation-000000?style=flat-square&logo=apple&logoColor=white" alt="JavaScript for Automation">
+  <img src="https://img.shields.io/badge/read--only-000000?style=flat-square" alt="Read-only">
+</p>
+
+Checks one Mac for 30 common security gaps in Jamf-managed Macs. It changes nothing and writes a private HTML report. The whole audit is a single JavaScript for Automation script, so it runs on stock macOS with no Python, Homebrew or Jamf credentials.
+
+<details>
+<summary>Screenshot</summary>
+
+<a href="https://github.com/Dominic-Ferri/JamfSecurityAudit"><img src="https://raw.githubusercontent.com/Dominic-Ferri/JamfSecurityAudit/main/docs/images/report.png" width="720" alt="An example JamfSecurityAudit report for an invented demo Mac"></a>
+
+</details>
+
+<a href="https://github.com/Dominic-Ferri/office-license-removal"><img src="https://raw.githubusercontent.com/Dominic-Ferri/office-license-removal/main/docs/images/banner.svg" alt="Office License Removal" width="100%"></a>
+
+<p>
+  <img src="https://img.shields.io/github/v/release/Dominic-Ferri/office-license-removal?style=flat-square&labelColor=000000&color=F4BD47" alt="Latest office-license-removal release">
+  <img src="https://img.shields.io/github/last-commit/Dominic-Ferri/office-license-removal?style=flat-square&labelColor=000000&color=C00027" alt="Last office-license-removal commit">
+  <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust">
+</p>
+
+A Rust replacement for the postinstall script in Microsoft's Office for Mac License Removal Tool 2.7. The original had two faults: the flight reset never ran, and the keychain deletes did not remove the user's sign-in items. This one fixes both, and it runs as a native app, as a terminal UI or from the command line.
+
+<details>
+<summary>Screenshot</summary>
+
+<a href="https://github.com/Dominic-Ferri/office-license-removal"><img src="https://raw.githubusercontent.com/Dominic-Ferri/office-license-removal/main/docs/images/terminal-ui.png" width="720" alt="The Office License Removal terminal UI in lab mode after a remove"></a>
+
+</details>
+
+<a href="https://github.com/Dominic-Ferri/MacCleanUp"><img src="https://raw.githubusercontent.com/Dominic-Ferri/MacCleanUp/main/docs/images/banner.svg" alt="MacCleanUp" width="100%"></a>
+
+<p>
+  <img src="https://img.shields.io/github/v/release/Dominic-Ferri/MacCleanUp?style=flat-square&labelColor=000000&color=F4BD47" alt="Latest MacCleanUp release">
+  <img src="https://img.shields.io/github/last-commit/Dominic-Ferri/MacCleanUp?style=flat-square&labelColor=000000&color=C00027" alt="Last MacCleanUp commit">
+  <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust">
+  <img src="https://img.shields.io/badge/Trash%20only-000000?style=flat-square" alt="Moves items only to the Trash">
+</p>
+
+A native cleanup app for Macs with Apple silicon, written in Rust. It shows where the space on the startup disk goes. It finds caches, leftover installers, large old files and build folders, and moves only what you review to the Trash. It is one self-contained app, so it also runs straight from a disk image or a thumb drive.
+
+<details>
+<summary>Screenshot</summary>
+
+<a href="https://github.com/Dominic-Ferri/MacCleanUp"><img src="https://raw.githubusercontent.com/Dominic-Ferri/MacCleanUp/main/docs/screenshots/storage.png" width="720" alt="The MacCleanUp Storage view: each part of the startup disk with its size"></a>
+
+</details>
+
+## Private projects
+
+These repositories are private, so the tables have no links.
+
+### Mac and everyday tools
+
+| Project | What it does | Built with |
+|---|---|---|
+| RustKap | Native screen recorder for Macs with Apple silicon, rebuilt in Rust from the behavior and test fixtures of the Kap recorder | Rust, ScreenCaptureKit |
+| memory-lane | Big Dale checks a computer's idle RAM, CPU and GPU, then writes one email a day about it. Runs on macOS, Linux and Windows | Rust |
+| aldi-monitor | Watches Aldi's Weekly Finds page, saves a CSV only when the products change, and emails an HTML report | JavaScript, Node.js, Playwright |
+| CLI-Starter-Kit | Ready-to-run terminal app examples in four stacks: Ratatui, Bubble Tea with Lip Gloss, Ink and Gum | Rust, Go, TypeScript, shell |
+
+### Web, network and self-hosting
+
+| Project | What it does | Built with |
+|---|---|---|
+| axe-scan | Runs WCAG 2.2 A/AA accessibility scans with axe-core in headless Chromium, at every page width, in light and dark, and in every frame | Rust, axe-core, Chromium |
+| CodeClinical | Training platform for medical coding with ICD-10, CPT and HCPCS: a FastAPI web app on a Python core library | Python, FastAPI |
+| NetLedger | My security-hardened fork of NetLedger. It backs up the configurations of network devices from several vendors into Git and tracks each change | Python, NAPALM |
+| Dischord | Security-hardened Matrix and Element chat deployment, with a written specification, a staging stack and acceptance evidence | Python, Docker, shell |
+
+### Security tools
+
+Some of these tools are only for authorized testing in an isolated lab. The summaries say what each tool is for, not how it works.
+
+| Project | What it does | Built with |
+|---|---|---|
+| pdf-redactor | Finds names, Social Security numbers and other sensitive data in PDF and text files, then redacts them | Python |
+| metascrub-cli | Removes metadata from PDF and DOCX files and redacts personal and health information | Python |
+| rdp-hunt | Finds live tech-support scam sites that use remote-access tools such as AnyDesk, TeamViewer and ScreenConnect | Rust |
+| AppleIDUnlock | Makes a Mac sync its Activation Lock status with Apple again. It is for cases where Find My is off but Apple's records still show it on | Shell |
+| Mac Audit | Mac app that runs 30 local checks and writes an HTML report with matching JSON. It changes no security settings | Swift, JavaScript, shell |
+| SharkMan | Wi-Fi security awareness toolkit for authorized lab testing | Bash, Python |
+| WEMP | Wireless security testing console for an authorized lab | Python |
+| HideMe-macOS | Network privacy tool for authorized penetration tests on macOS | Shell |
+| tor-proxy-manager | Runs and monitors several Tor proxies at the same time | JavaScript, Tor |
+| BearTrap-Z2 | Adversary-emulation lab for Windows and Android, built for an isolated training range | Python |
+| Red-ARTEX | My fork of the ARTEX penetration-testing platform, set up to run inside a fenced lab | Go |
+| Nucifraga | Self-hosted shared memory. Several people store facts in one place and find them again with a plain question | Rust |
+
+The counts at the top come from my GitHub repository list on 29 November 2026. The languages count uses the main language of each repository.
+
+## What I work with
+
+<p align="center">
+  <a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=apple,linux,windows,rust,py,go,js,ts,bash,git,github&perline=11" alt="Apple, Linux, Windows, Rust, Python, Go, JavaScript, TypeScript, Bash, Git, GitHub"></a>
+</p>
