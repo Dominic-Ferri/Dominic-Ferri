@@ -92,6 +92,7 @@ These repositories are private, so the tables have no links.
 | Project | What it does | Built with |
 |---|---|---|
 | RustKap | Native screen recorder for Macs with Apple silicon, rebuilt in Rust from the behavior and test fixtures of the Kap recorder | Rust, ScreenCaptureKit |
+| UI-Test-Mac | Runs a program on a terminal that no window shows and sends it a script of steps. It captures the screen as an image, as text and as data | Rust |
 | memory-lane | Big Dale checks a computer's idle RAM, CPU and GPU, then writes one email a day about it. Runs on macOS, Linux and Windows | Rust |
 | aldi-monitor | Watches Aldi's Weekly Finds page, saves a CSV only when the products change, and emails an HTML report | JavaScript, Node.js, Playwright |
 | CLI-Starter-Kit | Ready-to-run terminal app examples in four stacks: Ratatui, Bubble Tea with Lip Gloss, Ink and Gum | Rust, Go, TypeScript, shell |
