@@ -65,21 +65,21 @@ A Rust replacement for the postinstall script in Microsoft's Office for Mac Lice
 
 </details>
 
-<a href="https://github.com/Dominic-Ferri/MacCleanUp"><img src="https://raw.githubusercontent.com/Dominic-Ferri/MacCleanUp/main/docs/images/banner.svg" alt="MacCleanUp" width="100%"></a>
+<a href="https://github.com/dominicferri/Dasypus"><img src="https://raw.githubusercontent.com/dominicferri/Dasypus/main/docs/images/banner.svg" alt="Dasypus" width="100%"></a>
 
 <p>
-  <img src="https://img.shields.io/github/v/release/Dominic-Ferri/MacCleanUp?style=flat-square&labelColor=000000&color=F4BD47" alt="Latest MacCleanUp release">
-  <img src="https://img.shields.io/github/last-commit/Dominic-Ferri/MacCleanUp?style=flat-square&labelColor=000000&color=C00027" alt="Last MacCleanUp commit">
+  <img src="https://img.shields.io/github/v/release/dominicferri/Dasypus?style=flat-square&labelColor=000000&color=F4BD47" alt="Latest Dasypus release">
+  <img src="https://img.shields.io/github/last-commit/dominicferri/Dasypus?style=flat-square&labelColor=000000&color=C00027" alt="Last Dasypus commit">
   <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust">
-  <img src="https://img.shields.io/badge/Trash%20only-000000?style=flat-square" alt="Moves items only to the Trash">
+  <img src="https://img.shields.io/badge/review%20first-000000?style=flat-square" alt="Moves nothing until you review it">
 </p>
 
-A native cleanup app for Macs with Apple silicon, written in Rust. It shows where the space on the startup disk goes. It finds caches, leftover installers, large old files and build folders, and moves only what you review to the Trash. It is one self-contained app, so it also runs straight from a disk image or a thumb drive.
+A native cleanup app for Macs with Apple silicon, written in Rust. It shows where the space on the startup disk goes. It finds caches, leftover installers, large old files and build folders, and moves only what you review to the Trash. Homebrew items and the uv cache are the two exceptions, because their own tools remove them and you cannot put them back. It is one self-contained app, so it also runs straight from a disk image or a thumb drive.
 
 <details>
 <summary>Screenshot</summary>
 
-<a href="https://github.com/Dominic-Ferri/MacCleanUp"><img src="https://raw.githubusercontent.com/Dominic-Ferri/MacCleanUp/main/docs/screenshots/storage.png" width="720" alt="The MacCleanUp Storage view: each part of the startup disk with its size"></a>
+<a href="https://github.com/dominicferri/Dasypus"><img src="https://raw.githubusercontent.com/dominicferri/Dasypus/main/docs/images/storage.png" width="720" alt="The Dasypus Overview: each part of the startup disk with its size"></a>
 
 </details>
 
@@ -96,6 +96,12 @@ These repositories are private, so the tables have no links.
 | memory-lane | Big Dale checks a computer's idle RAM, CPU and GPU, then writes one email a day about it. Runs on macOS, Linux and Windows | Rust |
 | aldi-monitor | Watches Aldi's Weekly Finds page, saves a CSV only when the products change, and emails an HTML report | JavaScript, Node.js, Playwright |
 | CLI-Starter-Kit | Ready-to-run terminal app examples in four stacks: Ratatui, Bubble Tea with Lip Gloss, Ink and Gum | Rust, Go, TypeScript, shell |
+| Rust-WRDP | Remote desktop client that rebuilds the interface of Microsoft's Windows App with native Mac controls. It has connected to a real Windows PC, but it is still in development | Rust, AppKit, IronRDP |
+| Rust-RSAT | Manages Active Directory users, groups and computers from a Mac, in an app or on the command line. It is read-only until you choose the part of the directory that it may change | Rust, AppKit |
+| Rust-Snap | Runs a ScanSnap S1100 scanner without the ScanSnap Home app. It reads the text of each page on the Mac itself and saves a searchable PDF | Rust, AppKit, Vision |
+| RustMail | Mac app for Gmail and Google Calendar. Mail is stored on the Mac and searched there, and remote images are blocked by default | Rust, AppKit, SQLite |
+| pdf-merge-drop | Merges the PDFs that you drag into a Terminal window and puts the result on the Desktop. Fillable forms stay fillable, and the original files are only read | Rust |
+| MP Lifeline | RimWorld mod for groups that play with the Multiplayer mod. It shows the latency of each player and saves the host's game when a player falls out of sync | C#, Harmony |
 
 ### Web, network and self-hosting
 
@@ -105,6 +111,7 @@ These repositories are private, so the tables have no links.
 | CodeClinical | Training platform for medical coding with ICD-10, CPT and HCPCS: a FastAPI web app on a Python core library | Python, FastAPI |
 | NetLedger | My security-hardened fork of NetLedger. It backs up the configurations of network devices from several vendors into Git and tracks each change | Python, NAPALM |
 | Dischord | Security-hardened Matrix and Element chat deployment, with a written specification, a staging stack and acceptance evidence | Python, Docker, shell |
+| RustDC | Domain controller for Linux that rebuilds the directory services of Windows Server: Kerberos sign-in, LDAP and DNS. It is still in development | Rust, SQLite |
 
 ### Security tools
 
@@ -124,6 +131,7 @@ Some of these tools are only for authorized testing in an isolated lab. The summ
 | BearTrap-Z2 | Adversary-emulation lab for Windows and Android, built for an isolated training range | Python |
 | Red-ARTEX | My fork of the ARTEX penetration-testing platform, set up to run inside a fenced lab | Go |
 | Nucifraga | Self-hosted shared memory. Several people store facts in one place and find them again with a plain question | Rust |
+| IP-Egress-Endpoints | Mac firewall for outgoing connections. The rules and the app are built, but the part that blocks traffic has not run yet, because it needs a permission from Apple | Rust, AppKit |
 
 The counts at the top come from my GitHub repository list on 29 November 2026. The languages count uses the main language of each repository.
 
