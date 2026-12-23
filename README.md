@@ -3,12 +3,12 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/repositories-159-F4BD47?style=flat-square&labelColor=000000" alt="159 repositories">
-  <img src="https://img.shields.io/badge/Rust-48%20repositories-F4BD47?style=flat-square&logo=rust&logoColor=white&labelColor=000000" alt="48 repositories in Rust">
-  <img src="https://img.shields.io/badge/languages-12-C00027?style=flat-square&labelColor=000000" alt="12 languages">
+  <img src="https://img.shields.io/badge/repositories-170-F4BD47?style=flat-square&labelColor=000000" alt="170 repositories">
+  <img src="https://img.shields.io/badge/Rust-54%20repositories-F4BD47?style=flat-square&logo=rust&logoColor=white&labelColor=000000" alt="54 repositories in Rust">
+  <img src="https://img.shields.io/badge/languages-13-C00027?style=flat-square&labelColor=000000" alt="13 languages">
 </p>
 
-I build Mac apps, tools for my home network and security tools, mostly in Rust. The four projects below are public. The rest of my work is private, so the tables after them have no links.
+I build Mac apps, tools for my home network and security tools, mostly in Rust. The four projects below are public, and so is memory-lane in the first table. The rest of my work is private, so it has no links.
 
 ## Public projects
 
@@ -85,7 +85,7 @@ A native cleanup app for Macs with Apple silicon, written in Rust. It shows wher
 
 ## Private projects
 
-These repositories are private, so the tables have no links.
+All of these repositories except memory-lane are private, so only memory-lane has a link.
 
 ### Mac and everyday tools
 
@@ -93,7 +93,7 @@ These repositories are private, so the tables have no links.
 |---|---|---|
 | RustKap | Native screen recorder for Macs with Apple silicon, rebuilt in Rust from the behavior and test fixtures of the Kap recorder | Rust, ScreenCaptureKit |
 | UI-Test-Mac | Runs a program on a terminal that no window shows and sends it a script of steps. It captures the screen as an image, as text and as data | Rust |
-| memory-lane | Big Dale checks a computer's idle RAM, CPU and GPU, then writes one email a day about it. Runs on macOS, Linux and Windows | Rust |
+| [memory-lane](https://github.com/Dominic-Ferri/memory-lane) | Big Dale checks a computer's idle RAM, CPU and GPU, then writes one email a day about it. Runs on macOS, Linux and Windows | Rust |
 | aldi-monitor | Watches Aldi's Weekly Finds page, saves a CSV only when the products change, and emails an HTML report | JavaScript, Node.js, Playwright |
 | CLI-Starter-Kit | Ready-to-run terminal app examples in four stacks: Ratatui, Bubble Tea with Lip Gloss, Ink and Gum | Rust, Go, TypeScript, shell |
 | Rust-WRDP | Remote desktop client that rebuilds the interface of Microsoft's Windows App with native Mac controls. It has connected to a real Windows PC, but it is still in development | Rust, AppKit, IronRDP |
@@ -133,7 +133,7 @@ Some of these tools are only for authorized testing in an isolated lab. The summ
 | Nucifraga | Self-hosted shared memory. Several people store facts in one place and find them again with a plain question | Rust |
 | IP-Egress-Endpoints | Mac firewall for outgoing connections. The rules and the app are built, but the part that blocks traffic has not run yet, because it needs a permission from Apple | Rust, AppKit |
 
-The counts at the top come from my GitHub repository list on 29 November 2026. The languages count uses the main language of each repository.
+The counts at the top come from my GitHub repository list on 23 December 2026. The languages count uses the main language of each repository.
 
 ## What I work with
 
