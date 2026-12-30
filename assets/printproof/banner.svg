@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="banner-title banner-desc">
   <title id="banner-title">PrintProof</title>
-  <desc id="banner-desc">3D models that are proven ready before they reach the printer.</desc>
+  <desc id="banner-desc">3D models, proven ready before they print.</desc>
   <rect width="1280" height="320" fill="#000000"/>
   <rect x="0" y="0" width="14" height="320" fill="#C00027"/>
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
     <text x="96" y="170" fill="#F4BD47" font-size="104" font-weight="700" letter-spacing="-2">PrintProof</text>
-    <text x="100" y="228" fill="#FFFFFF" font-size="30">3D models that are proven ready before they reach the printer</text>
+    <text x="100" y="228" fill="#FFFFFF" font-size="30">3D models, proven ready before they print</text>
   </g>
   <g transform="translate(1020 76)">
     <rect x="68" y="0" width="24" height="14" rx="4" fill="#C00027"/>
