@@ -25,7 +25,7 @@ A native cleanup app for Macs with Apple silicon, written in Rust. It shows wher
 
 <a href="https://github.com/dominicferri/Dasypus"><img src="https://raw.githubusercontent.com/dominicferri/Dasypus/main/docs/images/storage.png" width="720" alt="The Dasypus Overview: each part of the startup disk with its size"></a>
 
-There's also a version for the terminal, [Dasypus-Linux](https://github.com/Dominic-Ferri/Dasypus-Linux), which works on a server that you only reach over SSH. Most servers have no file manager, so it can also put an item back or empty the Trash. So far it's only been tested on Fedora.
+There's also a version for the terminal, [Dasypus-Linux](https://github.com/Dominic-Ferri/Dasypus-Linux), which works on a server that you can only reach over SSH. Most servers have no file manager, so it can also put an item back or empty the Trash. So far it's only been tested on Fedora.
 
 <details>
 <summary>Screenshot of Dasypus-Linux</summary>
@@ -106,7 +106,7 @@ Big Dale checks a computer's idle RAM, CPU and GPU, then writes one email a day 
 
 ## Private projects
 
-All of these repositories are private, so the first seven come with pictures or examples instead of a link. "More private projects" has six more in a table, and the other 23 are in the closed list below it.
+These projects are private, so there are no links. I put pictures or examples with the first seven instead, and after them there's a table with six more. The other 23 are in the list below that table, which you can open.
 
 <img src="https://raw.githubusercontent.com/Dominic-Ferri/Dominic-Ferri/main/assets/rustoraptor/banner.svg" alt="Rustoraptor" width="100%">
 
@@ -116,9 +116,9 @@ All of these repositories are private, so the first seven come with pictures or 
   <img src="https://img.shields.io/badge/macOS-Apple%20silicon-F4BD47?style=flat-square&labelColor=000000" alt="For Macs with Apple silicon">
 </p>
 
-Rustoraptor runs Linux, Windows and macOS in virtual machines on a Mac. It started as a command line around Apple's own virtualization framework, but that framework couldn't start Windows. Because of that, QEMU came in as a second engine, and VMware Fusion followed as a third one. All of them sit behind the same commands and the same Mac app. One command sets up Windows 11 or a Linux system up to the desktop. After that, Windows programs can have windows of their own on the Mac.
+Rustoraptor runs Linux, Windows and macOS in virtual machines on a Mac. It started as a command line around Apple's own virtualization framework, but that framework couldn't start Windows. Because of that, I added a second engine and later a third one, and they all work with the same commands and Mac app. One command installs Windows 11 or Linux and takes it all the way to the desktop. After that, Windows programs can open in their own windows on the Mac.
 
-<img src="https://raw.githubusercontent.com/Dominic-Ferri/Dominic-Ferri/main/assets/rustoraptor/new-machine.png" width="720" alt="The Rustoraptor window for a new machine: download Windows 11 or Linux, download macOS, install from an image file, or import a machine">
+<img src="https://raw.githubusercontent.com/Dominic-Ferri/Dominic-Ferri/main/assets/rustoraptor/new-machine.png" width="720" alt="The Rustoraptor window for a new machine, with buttons to download Windows 11 or Linux, or macOS">
 
 <details>
 <summary>Example</summary>
@@ -126,8 +126,8 @@ Rustoraptor runs Linux, Windows and macOS in virtual machines on a Mac. It start
 ```sh
 rustoraptor install windows-11 win   # download Windows 11 and set it up
 rustoraptor install ubuntu box       # the same for Ubuntu
-rustoraptor suspend box              # save its memory, so that start continues there
-rustoraptor clone box box-2          # an instant copy that shares what is the same
+rustoraptor suspend box              # save its memory, and start picks up where it left off
+rustoraptor clone box box-2          # an instant copy that only takes space for what changes
 ```
 
 </details>
@@ -147,10 +147,10 @@ A skill is a folder that teaches a coding agent how to do one job the way I want
 | 3D | Model buildings in Rust, make rides and fly-overs of a place, change 3D characters and get models ready for a printer | rust-3d, place-tour, humanoit, printproof |
 | Testing | Test web pages, terminal apps and Mac apps, scan for accessibility problems and check an app against Apple's App Store rules | ui-test, ui-test-mac, axe-scan, app-store-review |
 | Systems | Check domain controllers, read the logs of every homelab server, map a Proxmox network and review the security of a Linux server | activedirectory-sysadmin, all-log-scan, proxmox-lab-topology, harden |
-| Security | Look for live tech-support scam sites, follow Windows patches and their CVEs and examine a website that may be compromised | rdp-hunt, windows-patch-cve-tracker, web-compromise-triage |
+| Security | Look for live tech-support scam sites, follow Windows patches and their CVEs, and examine a website that may be compromised | rdp-hunt, windows-patch-cve-tracker, web-compromise-triage |
 | Research | Write a report with sources and check that every work it cites exists | deepsearch, ars-citation-gate |
 | Projects | Write a short plan before anything gets built, and explain a repository to someone who doesn't code | prd, git-understand |
-| Everyday | Find restaurants along a drive and cheap flights | meal-finder, southwest-cheap-flights |
+| Everyday | Find restaurants along a drive, and find cheap flights | meal-finder, southwest-cheap-flights |
 
 <img src="https://raw.githubusercontent.com/Dominic-Ferri/Dominic-Ferri/main/assets/printproof/banner.svg" alt="PrintProof" width="100%">
 
@@ -159,7 +159,7 @@ A skill is a folder that teaches a coding agent how to do one job the way I want
   <img src="https://img.shields.io/badge/3D%20printing-F4BD47?style=flat-square" alt="3D printing">
 </p>
 
-A 3D model can look finished on the screen and still fail on the printer. In one of my own models, 27% of the edges were open. PrintProof scales a model, closes it into one solid and runs seven checks on it, for things like thin walls, overhangs and balance. A part is only READY when all seven pass, and when the program can't prove something, it says so instead of guessing. It can also prove that a model with many parts comes apart. I used that on a real house at 1:87, which has 70 parts that all come off. It doesn't check how strong the print is or how well it sticks to the bed.
+A 3D model can look finished on the screen and still fail on the printer. In one of my own models, 27% of the edges were open, so it wasn't a closed solid at all. PrintProof scales a model, closes it into one solid and runs seven checks on it, for things like thin walls, overhangs and balance. A part is only READY when all seven pass, and when the program can't prove something, it says so instead of guessing. It can also prove that a model with many parts comes apart. I used that on a 1:87 model of a real house, and all 70 of its parts come off. It doesn't check how strong the print is or how well it sticks to the bed.
 
 <table>
   <tr>
@@ -171,7 +171,7 @@ A 3D model can look finished on the screen and still fail on the printer. In one
 <details>
 <summary>Example</summary>
 
-This makes the house in the pictures from the drawings of a plain one. The last line is what the program answers.
+This command starts from the drawings of a plain house and makes the one in the pictures. The last line is the answer that PrintProof gives when everything passed.
 
 ```console
 $ printproof set drawings --units mm --scale 1 --title "Small house" --gingerbread --out house
@@ -188,7 +188,7 @@ READY house/Gingerbread house: 24 parts that all come apart, on 10 plates
   <img src="https://img.shields.io/badge/works%20offline-F4BD47?style=flat-square" alt="The ride works offline">
 </p>
 
-Place Tour turns a town into a front-seat ride and a fly-over film, and both come from the same 3D model. The streets, buildings and trees come from OpenStreetMap, and the height of the ground comes from the USGS. I first made a ride and a film as two separate projects. The same stop ended up with one name on the page and another one on the map. Because of that, 32 checks now look for mistakes like this one, and a check that failed or was skipped stops the delivery. Alder Mill, the town in the pictures, is made up.
+Place Tour turns a town into a front-seat ride and a fly-over film, and both come from the same 3D model. The streets, buildings and trees come from OpenStreetMap, and the height of the ground comes from the USGS. At first I made a ride and a film as two separate projects. The same stop ended up with a different name in each one. Because of that, 32 checks now look for mistakes like this one, and nothing gets delivered if a check fails or is skipped. Alder Mill, the town in the pictures, is made up.
 
 <table>
   <tr>
@@ -205,16 +205,16 @@ Place Tour turns a town into a front-seat ride and a fly-over film, and both com
   <img src="https://img.shields.io/badge/works%20offline-F4BD47?style=flat-square" alt="The page works offline">
 </p>
 
-Rust 3D turns a building into a web page that you can walk around or ride past. The page is a single file and works offline. There's no 3D editor involved, because every wall is a function call in Rust and every size is a row in a file. Each size also says if it was measured, read from a photo or guessed, and that note stays with it until the end. The checks look at the finished picture too, not only at the code. This book shop is made up, and the whole page with it is only 0.5 MB.
+Rust 3D turns a building into a web page that you can walk around or ride past. The page is a single file and works offline. There's no 3D editor involved, because every wall is a function call in Rust and every size is a row in a file. That row also says if the size was measured, read from a photo or guessed. The checks look at the finished picture too, not only at the code. The book shop in the picture is made up, and its whole page is only 0.5 MB.
 
 <img src="https://raw.githubusercontent.com/Dominic-Ferri/Dominic-Ferri/main/assets/rust-3d/book-shop.jpg" width="720" alt="A made-up brick book shop with a striped awning beside a road, with buttons to walk around it or ride past">
 
-I also have three smaller tools for characters, scenes and real places.
+I also have three smaller 3D tools for scenes, characters and real places.
 
 | More 3D tools | What it does | Built with |
 |---|---|---|
-| blender-mcp-rust | Connects a coding agent to a running Blender, so that it can build a scene and look at it. It is my Rust port of an open-source Python server | Rust, Blender |
-| humanoit-mcp | Starts the Humanoit character editor on my render machine and connects an agent to it, from the body, face and hair to the finished GLB file | Rust |
+| blender-mcp-rust | Connects a coding agent to a running Blender, so that it can build a scene and check how it looks. It is my Rust port of an open-source Python server | Rust, Blender |
+| humanoit-mcp | Starts the Humanoit character editor on my render machine and lets an agent work in it. It covers the body, the face, the hair and the finished GLB file | Rust |
 | geo3d | Takes the buildings of a real place from OpenStreetMap and the terrain from the USGS, then makes a Blender scene and renders it | Rust, Blender |
 
 <img src="https://raw.githubusercontent.com/Dominic-Ferri/Dominic-Ferri/main/assets/dasypus-windows/banner.svg" alt="Dasypus for Windows" width="100%">
@@ -236,7 +236,7 @@ This is the Dasypus from the top of the page, rebuilt for Windows. Much of the M
   <img src="https://img.shields.io/badge/Windows%2011-F4BD47?style=flat-square" alt="Windows 11">
 </p>
 
-UI-Test-Win started with Dasypus for Windows, which had to be tested on a virtual machine that I only reach over SSH. It starts a program, works through a list of steps and prints PASS or FAIL for each one. Windows describes every button and text field to screen readers, and this program uses the same interface. That way the mouse doesn't move, and whoever is working on that computer can keep typing. Every run also waits for a text that isn't there, and if it ever finds it, the whole run counts as failed. What I still have to try is the part that takes pictures on a real desktop.
+UI-Test-Win started with Dasypus for Windows, which had to be tested on a virtual machine that I can only reach over SSH. It starts a program, works through a list of steps and prints PASS or FAIL for each one. Windows describes every button and text field to screen readers, and this program uses the same interface. That way the mouse doesn't move, and whoever is working on that computer can keep typing. Every run also looks for a text that can't be there. If it ever finds it, something is wrong with the test itself, so the whole run counts as failed. I still haven't tried the part that takes pictures on a real desktop.
 
 <details>
 <summary>Example</summary>
@@ -272,7 +272,7 @@ These steps wait for the window, type a name, press a button and check the answe
 
 | Project | What it does | Built with |
 |---|---|---|
-| UI-Test-Mac | Runs a program on a terminal that no window shows and sends it a script of steps. It captures the screen as an image, as text and as data | Rust |
+| UI-Test-Mac | Runs a program in a terminal without a window and sends it a script of steps. It captures the screen as an image, as text and as data | Rust |
 | aldi-monitor | Watches Aldi's Weekly Finds page, saves a CSV only when the products change, and emails an HTML report | JavaScript, Node.js, Playwright |
 | CLI-Starter-Kit | Ready-to-run terminal app examples in four stacks: Ratatui, Bubble Tea with Lip Gloss, Ink and Gum | Rust, Go, TypeScript, shell |
 | Rust-WRDP | Remote desktop client that rebuilds the interface of Microsoft's Windows App with native Mac controls. It has connected to a real Windows PC, but it is still in development | Rust, AppKit, IronRDP |
@@ -310,7 +310,7 @@ Some of these tools are only for authorized testing in an isolated lab. The summ
 
 </details>
 
-The counts at the top come from my GitHub repository list on 30 December 2026. The languages count uses the main language of each repository.
+The counts at the top come from my GitHub repository list on 30 December 2026. The language count uses the main language of each repository.
 
 ## What I work with
 
