@@ -190,6 +190,15 @@ $ node seo-crawl.mjs http://localhost:8791
 
 </details>
 
+Four more skills cover the work around a website, and these don't scan anything. In the first three an agent reads the material and writes the result. The estimate comes from a Rust program instead, so the agent only asks the questions and the price never comes from it.
+
+| Skill | What it does |
+|---|---|
+| paid-ads-audit | Reviews the Google and Meta ads of a small business from exports or screenshots. It never logs in to the ad account and never changes an ad. Parts are adapted from MIT-licensed skills |
+| site-marketing | Drafts service pages, local SEO fixes and business listings for the websites that I build, and helps to count the calls. It never posts anything. Parts are adapted from MIT-licensed skills |
+| site-proposal | Turns an audit into three HTML files for the business owner: a report card, a two-page brief and the full report with every measurement |
+| Website estimate | Suggests a price range for a new website. An online shop, a video or a site with many pages gets no price until I look at it |
+
 <img src="https://raw.githubusercontent.com/Dominic-Ferri/Dominic-Ferri/main/assets/ui-test/banner.svg" alt="UI-Test" width="100%">
 
 <p>
