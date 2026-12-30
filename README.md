@@ -106,7 +106,7 @@ Big Dale checks a computer's idle RAM, CPU and GPU, then writes one email a day 
 
 ## Private projects
 
-These projects are private, so there are no links. I put pictures or examples with the first seven instead, and after them there's a table with six more. The other 23 are in the list below that table, which you can open.
+These projects are private, so there are no links. I put pictures or examples with the first nine instead, and after them there's a table with six more. The other 22 are in the list below that table, which you can open.
 
 <img src="https://raw.githubusercontent.com/Dominic-Ferri/Dominic-Ferri/main/assets/rustoraptor/banner.svg" alt="Rustoraptor" width="100%">
 
@@ -116,7 +116,7 @@ These projects are private, so there are no links. I put pictures or examples wi
   <img src="https://img.shields.io/badge/macOS-Apple%20silicon-F4BD47?style=flat-square&labelColor=000000" alt="For Macs with Apple silicon">
 </p>
 
-Rustoraptor runs Linux, Windows and macOS in virtual machines on a Mac. It started as a command line around Apple's own virtualization framework, but that framework couldn't start Windows. Because of that, I added a second engine and later a third one, and they all work with the same commands and Mac app. One command installs Windows 11 or Linux and takes it all the way to the desktop. After that, Windows programs can open in their own windows on the Mac.
+Rustoraptor runs Linux, Windows and macOS in virtual machines on a Mac. Apple has its own virtualization framework for this, but it couldn't start Windows. Because of that, I added a second engine, and the Mac app and most of the commands work with both of them. One command downloads and installs Windows 11 or Linux, and all it asks for is a password for the new account. After that, Windows programs can open in their own windows on the Mac.
 
 <img src="https://raw.githubusercontent.com/Dominic-Ferri/Dominic-Ferri/main/assets/rustoraptor/new-machine.png" width="720" alt="The Rustoraptor window for a new machine, with buttons to download Windows 11 or Linux, or macOS">
 
@@ -127,7 +127,7 @@ Rustoraptor runs Linux, Windows and macOS in virtual machines on a Mac. It start
 rustoraptor install windows-11 win   # download Windows 11 and set it up
 rustoraptor install ubuntu box       # the same for Ubuntu
 rustoraptor suspend box              # save its memory, and start picks up where it left off
-rustoraptor clone box box-2          # an instant copy that only takes space for what changes
+rustoraptor clone win win-2          # copy a machine that is off, and only store what changes
 ```
 
 </details>
@@ -151,6 +151,73 @@ A skill is a folder that teaches a coding agent how to do one job the way I want
 | Research | Write a report with sources and check that every work it cites exists | deepsearch, ars-citation-gate |
 | Projects | Write a short plan before anything gets built, and explain a repository to someone who doesn't code | prd, git-understand |
 | Everyday | Find restaurants along a drive, and find cheap flights | meal-finder, southwest-cheap-flights |
+
+<img src="https://raw.githubusercontent.com/Dominic-Ferri/Dominic-Ferri/main/assets/site-scans/banner.svg" alt="Site Scans" width="100%">
+
+<p>
+  <img src="https://img.shields.io/badge/Node.js-000000?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js">
+  <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust">
+  <img src="https://img.shields.io/badge/counts-no%20score-F4BD47?style=flat-square&labelColor=000000" alt="Counts instead of a score">
+</p>
+
+Site Scans is a group of skills that I made for checking the websites of small businesses. The SEO check reads the sitemap of a site and opens every page in it. Then it lists what can keep a page out of the search results, like a noindex tag or a wrong canonical link. It also checks titles, headings, redirects, business details and if the AI bots are allowed in. The other scans look at accessibility, colors, shapes and the logo, and site-aio-audit puts four of the tests into one report. That report has a count for each test and never adds them up to one score. A test that didn't run is listed as not run.
+
+| Scan | What it checks |
+|---|---|
+| seo-check | Sitemap, noindex tags, canonical links, titles, descriptions, redirects, dead pages, structured data and AI bots |
+| axe-scan | WCAG 2.2 A/AA accessibility at four widths, in light and dark and in every frame. When a frame can't be scanned, the scan counts as incomplete |
+| visual-psy-audit | 12 points about color, first impression, type and shape. Each one says how strong the research behind it is |
+| logo-rate | A logo in grayscale, in one color, down to 16 pixels, blurred, and as two kinds of color blindness show it |
+| spider-audit | Broken links, redirect chains, titles and descriptions, read from the export of a commercial crawler |
+| site-aio-audit | Runs a UI test, axe-scan, visual-psy-audit and logo-rate on one site and builds one report |
+
+<img src="https://raw.githubusercontent.com/Dominic-Ferri/Dominic-Ferri/main/assets/site-scans/logo-sheet.png" width="720" alt="The test sheet for a made-up bike shop logo: in one color the word Bikes is gone, and at 16 pixels nothing is readable">
+
+The bike shop is made up. The sheet shows two problems with its logo: the word "Bikes" disappears in one color, and at 16 pixels you can't read anything.
+
+<details>
+<summary>Example</summary>
+
+I broke three of the four pages of the bike shop's website on purpose. These are the first four things that the SEO check found.
+
+```console
+$ node seo-crawl.mjs http://localhost:8791
+- /repairs/: meta robots "noindex" blocks indexing
+- /contact/: canonical http://localhost:8791/ does not match final URL http://localhost:8791/contact/
+- /contact/: no h1 found
+- /rentals/: final status 404
+```
+
+</details>
+
+<img src="https://raw.githubusercontent.com/Dominic-Ferri/Dominic-Ferri/main/assets/ui-test/banner.svg" alt="UI-Test" width="100%">
+
+<p>
+  <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust">
+  <img src="https://img.shields.io/badge/web%20%7C%20Mac%20%7C%20terminal-F4BD47?style=flat-square" alt="For web pages, Mac apps and terminal apps">
+</p>
+
+UI-Test is two skills, one for web pages and one for Mac and terminal apps. The web skill is based on the open-source ui-test skill from Browserbase, and I changed it to work on my own machines. I also added 89 checks, which are adapted from the open-source rules of UI UX Pro Max. The agent has to write its whole plan before the first test, and every test ends as a pass, a fail or a skip.
+
+The Mac skill has my own Rust program behind it, UI-Test-Mac. It runs a terminal app without a window and sends it keys, clicks and new sizes. Then it saves the screen as a picture, as text and as data. Native Mac apps and Electron apps have their own scripts. A test can also pass for the wrong reason, so the skill always asks for two extra tests that have to fail.
+
+<img src="https://raw.githubusercontent.com/Dominic-Ferri/Dominic-Ferri/main/assets/ui-test/capture.png" width="720" alt="A capture from UI-Test-Mac: a small terminal app that shows Count: 2">
+
+<details>
+<summary>Example</summary>
+
+These steps press the space bar twice and check the number each time. The picture above is the capture with the name "two".
+
+```json
+[
+  {"wait_for": "Count: 0", "shot": "start"},
+  {"type": " ", "until": "Count: 1"},
+  {"type": " ", "until": "Count: 2", "shot": "two"},
+  {"type": "q", "until": {"exit": true}}
+]
+```
+
+</details>
 
 <img src="https://raw.githubusercontent.com/Dominic-Ferri/Dominic-Ferri/main/assets/printproof/banner.svg" alt="PrintProof" width="100%">
 
@@ -188,7 +255,7 @@ READY house/Gingerbread house: 24 parts that all come apart, on 10 plates
   <img src="https://img.shields.io/badge/works%20offline-F4BD47?style=flat-square" alt="The ride works offline">
 </p>
 
-Place Tour turns a town into a front-seat ride and a fly-over film, and both come from the same 3D model. The streets, buildings and trees come from OpenStreetMap, and the height of the ground comes from the USGS. At first I made a ride and a film as two separate projects. The same stop ended up with a different name in each one. Because of that, 32 checks now look for mistakes like this one, and nothing gets delivered if a check fails or is skipped. Alder Mill, the town in the pictures, is made up.
+Place Tour turns a town into a front-seat ride and a fly-over film, and both come from the same 3D model. The streets and buildings come from OpenStreetMap, and the height of the ground comes from the USGS. It also uses the trees that are on the map, and plants more of them along the streets and in the yards. At first I made a ride and a film as two separate projects. The same stop ended up with a different name in each one. Because of that, 32 checks now look for mistakes like this one, and nothing gets delivered if a check fails or is skipped. Alder Mill, the town in the pictures, is made up.
 
 <table>
   <tr>
@@ -205,7 +272,7 @@ Place Tour turns a town into a front-seat ride and a fly-over film, and both com
   <img src="https://img.shields.io/badge/works%20offline-F4BD47?style=flat-square" alt="The page works offline">
 </p>
 
-Rust 3D turns a building into a web page that you can walk around or ride past. The page is a single file and works offline. There's no 3D editor involved, because every wall is a function call in Rust and every size is a row in a file. That row also says if the size was measured, read from a photo or guessed. The checks look at the finished picture too, not only at the code. The book shop in the picture is made up, and its whole page is only 0.5 MB.
+Rust 3D turns a building into a web page that you can walk around or ride past. The page is a single file and works offline. There's no 3D editor involved, because the walls are function calls in Rust and the main sizes are rows in a file. Each row also says if the size was measured, read from a photo or guessed. The checks look at the finished picture too, not only at the code. The book shop in the picture is made up, and its whole page is only 0.5 MB.
 
 <img src="https://raw.githubusercontent.com/Dominic-Ferri/Dominic-Ferri/main/assets/rust-3d/book-shop.jpg" width="720" alt="A made-up brick book shop with a striped awning beside a road, with buttons to walk around it or ride past">
 
@@ -213,7 +280,7 @@ I also have three smaller 3D tools for scenes, characters and real places.
 
 | More 3D tools | What it does | Built with |
 |---|---|---|
-| blender-mcp-rust | Connects a coding agent to a running Blender, so that it can build a scene and check how it looks. It is my Rust port of an open-source Python server | Rust, Blender |
+| blender-mcp-rust | Connects a coding agent to a running Blender, so that it can build a scene and check how it looks. It is my Rust port of an open-source Python server, and it still uses that server's Blender scripts | Rust, Blender |
 | humanoit-mcp | Starts the Humanoit character editor on my render machine and lets an agent work in it. It covers the body, the face, the hair and the finished GLB file | Rust |
 | geo3d | Takes the buildings of a real place from OpenStreetMap and the terrain from the USGS, then makes a Blender scene and renders it | Rust, Blender |
 
@@ -236,7 +303,7 @@ This is the Dasypus from the top of the page, rebuilt for Windows. Much of the M
   <img src="https://img.shields.io/badge/Windows%2011-F4BD47?style=flat-square" alt="Windows 11">
 </p>
 
-UI-Test-Win started with Dasypus for Windows, which had to be tested on a virtual machine that I can only reach over SSH. It starts a program, works through a list of steps and prints PASS or FAIL for each one. Windows describes every button and text field to screen readers, and this program uses the same interface. That way the mouse doesn't move, and whoever is working on that computer can keep typing. Every run also looks for a text that can't be there. If it ever finds it, something is wrong with the test itself, so the whole run counts as failed. I still haven't tried the part that takes pictures on a real desktop.
+UI-Test-Win started with Dasypus for Windows, which had to be tested on a virtual machine that I can only reach over SSH. It starts a program, works through a list of steps and prints PASS or FAIL for each one. Windows describes every button and text field to screen readers, and this program uses the same interface. That way the mouse doesn't move, and whoever is working on that computer can keep typing. Every run also looks for a text that can't be there. If it ever finds it, something is wrong with the test itself, so the run doesn't count. The program that it tests can still jump to the front on its own, and then the report says so. I still haven't tried the part that takes pictures on a real desktop.
 
 <details>
 <summary>Example</summary>
@@ -266,13 +333,12 @@ These steps wait for the window, type a name, press a button and check the answe
 | rpack | Compresses files on Linux. It takes longer than gzip, but made the smallest file in five of six tests, and a proof shows that each block comes back unchanged | Rust, Rattle |
 
 <details>
-<summary><b>23 more private projects</b></summary>
+<summary><b>22 more private projects</b></summary>
 
 ### Mac and everyday tools
 
 | Project | What it does | Built with |
 |---|---|---|
-| UI-Test-Mac | Runs a program in a terminal without a window and sends it a script of steps. It captures the screen as an image, as text and as data | Rust |
 | aldi-monitor | Watches Aldi's Weekly Finds page, saves a CSV only when the products change, and emails an HTML report | JavaScript, Node.js, Playwright |
 | CLI-Starter-Kit | Ready-to-run terminal app examples in four stacks: Ratatui, Bubble Tea with Lip Gloss, Ink and Gum | Rust, Go, TypeScript, shell |
 | Rust-WRDP | Remote desktop client that rebuilds the interface of Microsoft's Windows App with native Mac controls. It has connected to a real Windows PC, but it is still in development | Rust, AppKit, IronRDP |
