@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="banner-title banner-desc">
+  <title id="banner-title">Place Tour</title>
+  <desc id="banner-desc">A front-seat ride and a fly-over film from one 3D model.</desc>
+  <rect width="1280" height="320" fill="#000000"/>
+  <rect x="0" y="0" width="14" height="320" fill="#C00027"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="96" y="170" fill="#F4BD47" font-size="104" font-weight="700" letter-spacing="-2">Place Tour</text>
+    <text x="100" y="228" fill="#FFFFFF" font-size="30">A front-seat ride and a fly-over film from one 3D model</text>
+  </g>
+  <g transform="translate(1000 80)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 148 V92 H92 V36 H172" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="22"/>
+    <path d="M12 148 V92 H92 V36 H172" stroke="#F4BD47" stroke-width="8"/>
+    <circle cx="12" cy="148" r="14" fill="#C00027" stroke="none"/>
+    <circle cx="172" cy="36" r="14" fill="#C00027" stroke="none"/>
+    <rect x="116" y="68" width="40" height="40" rx="6" fill="#F4BD47" fill-opacity="0.6" stroke="none"/>
+    <rect x="28" y="28" width="40" height="40" rx="6" fill="#FFFFFF" fill-opacity="0.45" stroke="none"/>
+  </g>
+</svg>

@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/repositories-173-F4BD47?style=flat-square&labelColor=000000" alt="173 repositories">
-  <img src="https://img.shields.io/badge/Rust-57%20repositories-F4BD47?style=flat-square&logo=rust&logoColor=white&labelColor=000000" alt="57 repositories in Rust">
+  <img src="https://img.shields.io/badge/repositories-182-F4BD47?style=flat-square&labelColor=000000" alt="182 repositories">
+  <img src="https://img.shields.io/badge/Rust-64%20repositories-F4BD47?style=flat-square&logo=rust&logoColor=white&labelColor=000000" alt="64 repositories in Rust">
   <img src="https://img.shields.io/badge/languages-13-C00027?style=flat-square&labelColor=000000" alt="13 languages">
 </p>
 
@@ -106,7 +106,155 @@ Big Dale checks a computer's idle RAM, CPU and GPU, then writes one email a day 
 
 ## Private projects
 
-All of these repositories are private, and the table only has the six that I'd show first. The other 23 are in the closed list below it.
+All of these repositories are private, so the first seven come with pictures or examples instead of a link. "More private projects" has six more in a table, and the other 23 are in the closed list below it.
+
+<img src="https://raw.githubusercontent.com/Dominic-Ferri/Dominic-Ferri/main/assets/rustoraptor/banner.svg" alt="Rustoraptor" width="100%">
+
+<p>
+  <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust">
+  <img src="https://img.shields.io/badge/Swift-000000?style=flat-square&logo=swift&logoColor=white" alt="Swift">
+  <img src="https://img.shields.io/badge/macOS-Apple%20silicon-F4BD47?style=flat-square&labelColor=000000" alt="For Macs with Apple silicon">
+</p>
+
+Rustoraptor runs Linux, Windows and macOS in virtual machines on a Mac. It started as a command line around Apple's own virtualization framework, but that framework couldn't start Windows. Because of that, QEMU came in as a second engine, and VMware Fusion followed as a third one. All of them sit behind the same commands and the same Mac app. One command sets up Windows 11 or a Linux system up to the desktop. After that, Windows programs can have windows of their own on the Mac.
+
+<img src="https://raw.githubusercontent.com/Dominic-Ferri/Dominic-Ferri/main/assets/rustoraptor/new-machine.png" width="720" alt="The Rustoraptor window for a new machine: download Windows 11 or Linux, download macOS, install from an image file, or import a machine">
+
+<details>
+<summary>Example</summary>
+
+```sh
+rustoraptor install windows-11 win   # download Windows 11 and set it up
+rustoraptor install ubuntu box       # the same for Ubuntu
+rustoraptor suspend box              # save its memory, so that start continues there
+rustoraptor clone box box-2          # an instant copy that shares what is the same
+```
+
+</details>
+
+<img src="https://raw.githubusercontent.com/Dominic-Ferri/Dominic-Ferri/main/assets/agent-skills/banner.svg" alt="Agent Skills" width="100%">
+
+<p>
+  <img src="https://img.shields.io/badge/skills-130%2B-F4BD47?style=flat-square&labelColor=000000" alt="More than 130 skills">
+  <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust">
+  <img src="https://img.shields.io/badge/Python-000000?style=flat-square&logo=python&logoColor=white" alt="Python">
+</p>
+
+A skill is a folder that teaches a coding agent how to do one job the way I want it done. It holds the instructions, and often the scripts or the Rust program that the job needs. I have more than 130 of them now, from my Mac, my homelab and my Linux machines. An agent can easily say that something is finished when it isn't, so in several of these a program has the last word. With the 3D printing skill, for example, a model is only ready when PrintProof prints READY.
+
+| Group | What the skills do | Examples |
+|---|---|---|
+| 3D | Model buildings in Rust, make rides and fly-overs of a place, change 3D characters and get models ready for a printer | rust-3d, place-tour, humanoit, printproof |
+| Testing | Test web pages, terminal apps and Mac apps, scan for accessibility problems and check an app against Apple's App Store rules | ui-test, ui-test-mac, axe-scan, app-store-review |
+| Systems | Check domain controllers, read the logs of every homelab server, map a Proxmox network and review the security of a Linux server | activedirectory-sysadmin, all-log-scan, proxmox-lab-topology, harden |
+| Security | Look for live tech-support scam sites, follow Windows patches and their CVEs and examine a website that may be compromised | rdp-hunt, windows-patch-cve-tracker, web-compromise-triage |
+| Research | Write a report with sources and check that every work it cites exists | deepsearch, ars-citation-gate |
+| Projects | Write a short plan before anything gets built, and explain a repository to someone who doesn't code | prd, git-understand |
+| Everyday | Find restaurants along a drive and cheap flights | meal-finder, southwest-cheap-flights |
+
+<img src="https://raw.githubusercontent.com/Dominic-Ferri/Dominic-Ferri/main/assets/printproof/banner.svg" alt="PrintProof" width="100%">
+
+<p>
+  <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust">
+  <img src="https://img.shields.io/badge/3D%20printing-F4BD47?style=flat-square" alt="3D printing">
+</p>
+
+A 3D model can look finished on the screen and still fail on the printer. In one of my own models, 27% of the edges were open. PrintProof scales a model, closes it into one solid and runs seven checks on it, for things like thin walls, overhangs and balance. A part is only READY when all seven pass, and when the program can't prove something, it says so instead of guessing. It can also prove that a model with many parts comes apart. I used that on a real house at 1:87, which has 70 parts that all come off. It doesn't check how strong the print is or how well it sticks to the bed.
+
+<table>
+  <tr>
+    <td width="50%"><img src="https://raw.githubusercontent.com/Dominic-Ferri/Dominic-Ferri/main/assets/printproof/whole.png" alt="A small gingerbread house with icing, gumdrops, candy canes and a gingerbread man"></td>
+    <td width="50%"><img src="https://raw.githubusercontent.com/Dominic-Ferri/Dominic-Ferri/main/assets/printproof/apart.png" alt="The same house taken apart: the roof, the icing and the gumdrops float above the walls"></td>
+  </tr>
+</table>
+
+<details>
+<summary>Example</summary>
+
+This makes the house in the pictures from the drawings of a plain one. The last line is what the program answers.
+
+```console
+$ printproof set drawings --units mm --scale 1 --title "Small house" --gingerbread --out house
+READY house/Gingerbread house: 24 parts that all come apart, on 10 plates
+```
+
+</details>
+
+<img src="https://raw.githubusercontent.com/Dominic-Ferri/Dominic-Ferri/main/assets/place-tour/banner.svg" alt="Place Tour" width="100%">
+
+<p>
+  <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust">
+  <img src="https://img.shields.io/badge/WebAssembly-000000?style=flat-square&logo=webassembly&logoColor=white" alt="WebAssembly">
+  <img src="https://img.shields.io/badge/works%20offline-F4BD47?style=flat-square" alt="The ride works offline">
+</p>
+
+Place Tour turns a town into a front-seat ride and a fly-over film, and both come from the same 3D model. The streets, buildings and trees come from OpenStreetMap, and the height of the ground comes from the USGS. I first made a ride and a film as two separate projects. The same stop ended up with one name on the page and another one on the map. Because of that, 32 checks now look for mistakes like this one, and a check that failed or was skipped stops the delivery. Alder Mill, the town in the pictures, is made up.
+
+<table>
+  <tr>
+    <td width="50%"><img src="https://raw.githubusercontent.com/Dominic-Ferri/Dominic-Ferri/main/assets/place-tour/ride.jpg" alt="The ride: a street from the front seat, with the names of the shops and a small map"></td>
+    <td width="50%"><img src="https://raw.githubusercontent.com/Dominic-Ferri/Dominic-Ferri/main/assets/place-tour/map.jpg" alt="The end of the film: the town from above, with two routes and the names of the buildings"></td>
+  </tr>
+</table>
+
+<img src="https://raw.githubusercontent.com/Dominic-Ferri/Dominic-Ferri/main/assets/rust-3d/banner.svg" alt="Rust 3D" width="100%">
+
+<p>
+  <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust">
+  <img src="https://img.shields.io/badge/WebGL-000000?style=flat-square&logo=webgl&logoColor=white" alt="WebGL">
+  <img src="https://img.shields.io/badge/works%20offline-F4BD47?style=flat-square" alt="The page works offline">
+</p>
+
+Rust 3D turns a building into a web page that you can walk around or ride past. The page is a single file and works offline. There's no 3D editor involved, because every wall is a function call in Rust and every size is a row in a file. Each size also says if it was measured, read from a photo or guessed, and that note stays with it until the end. The checks look at the finished picture too, not only at the code. This book shop is made up, and the whole page with it is only 0.5 MB.
+
+<img src="https://raw.githubusercontent.com/Dominic-Ferri/Dominic-Ferri/main/assets/rust-3d/book-shop.jpg" width="720" alt="A made-up brick book shop with a striped awning beside a road, with buttons to walk around it or ride past">
+
+I also have three smaller tools for characters, scenes and real places.
+
+| More 3D tools | What it does | Built with |
+|---|---|---|
+| blender-mcp-rust | Connects a coding agent to a running Blender, so that it can build a scene and look at it. It is my Rust port of an open-source Python server | Rust, Blender |
+| humanoit-mcp | Starts the Humanoit character editor on my render machine and connects an agent to it, from the body, face and hair to the finished GLB file | Rust |
+| geo3d | Takes the buildings of a real place from OpenStreetMap and the terrain from the USGS, then makes a Blender scene and renders it | Rust, Blender |
+
+<img src="https://raw.githubusercontent.com/Dominic-Ferri/Dominic-Ferri/main/assets/dasypus-windows/banner.svg" alt="Dasypus for Windows" width="100%">
+
+<p>
+  <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust">
+  <img src="https://img.shields.io/badge/Windows%2011-F4BD47?style=flat-square" alt="Windows 11">
+  <img src="https://img.shields.io/badge/review%20first-000000?style=flat-square" alt="Moves nothing until you review it">
+</p>
+
+This is the Dasypus from the top of the page, rebuilt for Windows. Much of the Mac code underneath had to be replaced, because the Recycle Bin, the drive letters and uninstalling programs all work differently there. The disk map draws a folder to scale, so the biggest things in it are easy to find. In the picture, AppData is protected, and that means Dasypus shows how big it is but won't move it. There's no download yet, because so far it's only been tested on a virtual machine.
+
+<img src="https://raw.githubusercontent.com/Dominic-Ferri/Dominic-Ferri/main/assets/dasypus-windows/disk-map.png" width="720" alt="The disk map of Dasypus for Windows: a demo folder drawn to scale, with a list of its folders below">
+
+<img src="https://raw.githubusercontent.com/Dominic-Ferri/Dominic-Ferri/main/assets/ui-test-win/banner.svg" alt="UI-Test-Win" width="100%">
+
+<p>
+  <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust">
+  <img src="https://img.shields.io/badge/Windows%2011-F4BD47?style=flat-square" alt="Windows 11">
+</p>
+
+UI-Test-Win started with Dasypus for Windows, which had to be tested on a virtual machine that I only reach over SSH. It starts a program, works through a list of steps and prints PASS or FAIL for each one. Windows describes every button and text field to screen readers, and this program uses the same interface. That way the mouse doesn't move, and whoever is working on that computer can keep typing. Every run also waits for a text that isn't there, and if it ever finds it, the whole run counts as failed. What I still have to try is the part that takes pictures on a real desktop.
+
+<details>
+<summary>Example</summary>
+
+These steps wait for the window, type a name, press a button and check the answer. The last one closes the window and expects the program to end.
+
+```json
+[
+  {"wait_for": "Ready", "shot": "start"},
+  {"type": "Ada", "into": {"name": "Name", "role": "Edit"}},
+  {"click": "Greet", "until": "Hello Ada!", "shot": "greeted"},
+  {"close": true, "until": {"exit": true}}
+]
+```
+
+</details>
+
+### More private projects
 
 | Project | What it does | Built with |
 |---|---|---|
@@ -162,7 +310,7 @@ Some of these tools are only for authorized testing in an isolated lab. The summ
 
 </details>
 
-The counts at the top come from my GitHub repository list on 24 December 2026. The languages count uses the main language of each repository.
+The counts at the top come from my GitHub repository list on 30 December 2026. The languages count uses the main language of each repository.
 
 ## What I work with
 
